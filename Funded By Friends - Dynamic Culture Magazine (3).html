@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUNDED BY FRIENDS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.5s;
+        }
+
+        .marquee {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px 0;
+            background: #fff;
+            color: #000;
+            white-space: nowrap;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 40px;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: 'EST. 2025';
+            position: absolute;
+            bottom: -15px;
+            left: 5px;
+            font-size: 10px;
+            letter-spacing: 5px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 40px;
+            font-weight: 700;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1520333789090-1afc82db536a?ixlib=rb-1.2.1&auto=format&fit=crop&w=2102&q=80') center/cover;
+            filter: grayscale(100%) brightness(0.3);
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            transform: translateY(-50px);
+        }
+
+        .hero-text h1 {
+            font-size: 150px;
+            font-family: 'Archivo Black', sans-serif;
+            line-height: 0.9;
+            margin-bottom: 30px;
+            position: relative;
+            mix-blend-mode: difference;
+        }
+
+        .hero-text h1 span {
+            display: block;
+            transform: translateX(-100px);
+            opacity: 0;
+            animation: slideIn 0.5s forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-text h1 span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .hero-text h1 span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .scroll-line {
+            width: 2px;
+            height: 60px;
+            background: #fff;
+            animation: scrollLine 2s infinite;
+        }
+
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            50.1% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        .featured-creators {
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 120px;
+            font-family: 'Archivo Black', sans-serif;
+            line-height: 1;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #fff, #333);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .creator-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .creator-card {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .creator-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .creator-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .creator-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            transform: translateY(100%);
+            transition: transform 0.5s;
+        }
+
+        .creator-card:hover .creator-info {
+            transform: translateY(0);
+        }
+
+        .creator-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-family: 'Archivo Black', sans-serif;
+        }
+
+        .platforms {
+            padding: 100px 40px;
+            background: #111;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .platform-item {
+            text-align: center;
+            padding: 40px;
+            background: #000;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .platform-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .platform-item h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-family: 'Archivo Black', sans-serif;
+        }
+
+        .cta-section {
+            padding: 200px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80') center/cover;
+            filter: grayscale(100%) brightness(0.2);
+            z-index: 1;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-size: 80px;
+            margin-bottom: 30px;
+            font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 20px 40px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            color: #fff;
+        }
+
+        .btn:hover::before {
+            transform: translateX(0);
+        }
+
+        footer {
+            padding: 100px 40px;
+            text-align: center;
+            background: #000;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .social-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .social-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width 0.3s;
+        }
+
+        .social-links a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 60px;
+            }
+
+            .section-title {
+                font-size: 60px;
+            }
+
+            .creator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-title {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            VOL. 1 SUMMER 2025 • ORIGINS: BREAKING BOUNDARIES & BUILDING DREAMS • PRE-ORDER NOW • 
+            VOL. 1 SUMMER 2025 • ORIGINS: BREAKING BOUNDARIES & BUILDING DREAMS • PRE-ORDER NOW
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">FUNDED</div>
+        <div class="nav-links">
+            <a href="#creators">Creators</a>
+            <a href="#platforms">Platforms</a>
+            <a href="#magazine">Magazine</a>
+            <a href="#connect">Connect</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-text">
+            <h1>
+                <span>FUNDED</span>
+                <span>BY</span>
+                <span>FRIENDS</span>
+            </h1>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <section class="featured-creators" id="creators">
+        <h2 class="section-title">Featured<br>Creators</h2>
+        <div class="creator-grid">
+            <div class="creator-card">
+                <img src="https://images.unsplash.com/photo-1516575334481-f85287c2c82d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Stylist">
+                <div class="creator-info">
+                    <h3>Stylists</h3>
+                    <p>Shaping the culture through fashion</p>
+                </div>
+            </div>
+            <div class="creator-card">
+                <img src="https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Producer">
+                <div class="creator-info">
+                    <h3>Producers</h3>
+                    <p>Crafting the sound of tomorrow</p>
+                </div>
+            </div>
+            <div class="creator-card">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Artist">
+                <div class="creator-info">
+                    <h3>Artists</h3>
+                    <p>Pushing creative boundaries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="platforms" id="platforms">
+        <h2 class="section-title">Platforms</h2>
+        <div class="platform-grid">
+            <div class="platform-item">
+                <h3>Magazine</h3>
+                <p>High-fashion editorial features</p>
+            </div>
+            <div class="platform-item">
+                <h3>Digital</h3>
+                <p>Exclusive behind-the-scenes</p>
+            </div>
+            <div class="platform-item">
+                <h3>Social</h3>
+                <p>Daily creative inspiration</p>
+            </div>
+            <div class="platform-item">
+                <h3>Merch</h3>
+                <p>Limited edition drops</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="magazine">
+        <div class="cta-bg"></div>
+        <div class="cta-content">
+            <h2 class="cta-title">Pre-Order<br>Vol. 1 Now</h2>
+            <a href="#" class="btn">Secure Your Copy</a>
+        </div>
+    </section>
+
+    <footer id="connect">
+        <h3>FUNDED BY FRIENDS</h3>
+        <div class="social-links">
+            <a href="#">Spotify</a>
+            <a href="#">YouTube</a>
+            <a href="#">TikTok</a>
+            <a href="#">SoundCloud</a>
+            <a href="#">Twitter</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('mousemove', function(e) {
+            const cursor = document.querySelector('.cursor');
+            const follower = document.querySelector('.cursor-follower');
+            
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+
+        document.addEventListener('mousedown', function() {
+            const cursor = document.querySelector('.cursor');
+            cursor.style.transform = 'scale(0.8)';
+        });
+
+        document.addEventListener('mouseup', function() {
+            const cursor = document.querySelector('.cursor');
+            cursor.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>
